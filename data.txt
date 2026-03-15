@@ -1,0 +1,7 @@
+ID,Last Name,First Name,Middle Name,Age,Weight,Height,BMI,Interpretation
+1,Yardi,dddddd,Elvy,14,35,2,8.75,underweight
+2,Bobby,Milly,Lily,55,65,3,7.22222,underweight
+3,here,dddddd,jjjjj,5,5,2,1.25,underweight
+4,Betina,joiur,wejr,3,3,3,0.333333,underweight
+5,Banana,dddddd,Delana,33,33,3,3.66667,underweight
+6,dddddd,de,Lana,65,55,5,2.2,underweight
