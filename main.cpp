@@ -47,10 +47,7 @@ class StudentData {
                   ofstream tempFile("temp.txt", ios::app);
                   ifstream openDeletedNumber("deleted.txt");
                   int deletedNum;
-                  while(openDeletedNumber >> deletedNum)
-                  {
-                   //cout << deletedNum << endl;
-                  }
+                  while(openDeletedNumber >> deletedNum){}
                   id = numberOfLines + deletedNum;
                   cout << "Number of Lines: " << numberOfLines << endl;
                   cout << "New ID Number: " << id << endl;
@@ -184,7 +181,6 @@ class StudentData {
                    
                   }
                   record.close();
-                  //cout << "Number of Lines in the File: " << numberOfLines << endl;
              }
              
              void viewRecordOptions()
@@ -242,10 +238,8 @@ class StudentData {
              {
                   numberOfLines = 0;
                   ifstream record("data.txt");
-                  //ofstream updateRecord("data.txt", ios::app);
                   while(getline(record, recordData))
                   {
-                   //cout << numberOfLines << ": ";
                    // separate each row using comma as delimeter
                    stringstream recordWithComma(recordData);
                    string recordDisplay;
@@ -253,41 +247,27 @@ class StudentData {
                    int columnNumber = 0;
                    while(getline(recordWithComma, recordDisplay, displayDelimeter))
                    {
-                    //cout << "search id: " << searchID << " record: " << recordDisplay << endl;
-                    // get column number
-                    //cout << "[" << columnNumber << "] ";
-                    // display each column without comma
-                    //cout << recordDisplay << "\t";
                     // check if searched id is equal to the ID or student name to be displayed
                     if((columnNumber == 0 && searchID == recordDisplay) || searchStudentName == recordDisplay)
                     {
                      updateIndexes[0] = numberOfLines;
                      updateIndexes[1] = updatePartIndex;
-                     //cout << "row: " << numberOfLines << ", column: " << updatePartIndex << ", value: " << updatePartValue << endl;
                     }
                     //increment column number
                     columnNumber++;
                    }
-                   //cout << endl;
                    numberOfLines++;
                   }
                   record.close();
-                  //updateRecord.close();
              }
              
              void updateRecord()
              {
                   numberOfLines = 0;
                   ifstream record("data.txt");
-                  //ofstream updateRecord("data.txt");
                   ofstream tempFile("temp.txt", ios::app);
-                  // reset file
-                  //ofstream recordHeader("data.txt");
-                  //recordHeader << "";
-                  //recordHeader.close();
                   while(getline(record, recordData))
                   {
-                   //cout << numberOfLines << ": ";
                    // separate each row using comma as delimeter
                    stringstream recordWithComma(recordData);
                    string recordDisplay;
@@ -308,7 +288,6 @@ class StudentData {
                       while(bmiFileRead >> weight){}
                       bmiFileRead.close();
                       cout << "\n\nWeight: " << weight << "\n\n";
-                      //weight = updatePartValue;
                      }
                      if(updateIndexes[1] == 6)
                      {
@@ -319,7 +298,6 @@ class StudentData {
                       while(bmiFileRead >> height){}
                       bmiFileRead.close();
                       cout << "\n\nHeight: " << height << "\n\n";
-                      //height = recordDisplay;
                      }
                     }
                     else if(numberOfLines == updateIndexes[0] && columnNumber != 0 && columnNumber != updateIndexes[1] && columnNumber == 5)
@@ -332,7 +310,6 @@ class StudentData {
                      bmiFileRead.close();
                      tempFile << recordDisplay << ",";
                      cout << "weight: " << recordDisplay << "\n";
-                     //weight = recordDisplay;
                     }
                     else if(numberOfLines == updateIndexes[0] && columnNumber != 0 && columnNumber != updateIndexes[1] && columnNumber == 6)
                     {
@@ -344,7 +321,6 @@ class StudentData {
                      bmiFileRead.close();
                      tempFile << recordDisplay << ",";
                      cout << "height: " << recordDisplay << "\n";
-                     //height = recordDisplay;
                     }
                     else if(numberOfLines == updateIndexes[0] && columnNumber != 0 && columnNumber != updateIndexes[1] && columnNumber == 7)
                     {
@@ -355,8 +331,6 @@ class StudentData {
                     }
                     else if(numberOfLines == updateIndexes[0] && columnNumber != 0 && columnNumber != updateIndexes[1] && columnNumber == 8)
                     {
-                     //tempFile << recordDisplay << "\n";
-                     //cout << endl;
                      tempFile << interpretation << "\n";
                      cout << interpretation << "\n";
                     }
@@ -369,8 +343,6 @@ class StudentData {
                     {
                      tempFile << recordDisplay << "\n";
                      cout << endl;
-                     //tempFile << interpretation << "\n";
-                     //cout << interpretation << "\n";
                     }
                     else
                     {
@@ -380,24 +352,19 @@ class StudentData {
                     //increment column number
                     columnNumber++;
                    }
-                   //updateRecord << endl;
-                   //cout << endl;
                    numberOfLines++;
                   }
                   record.close();
-                  //updateRecord.close();
                   tempFile.close();
                   
                   int rowIndex = 0;
                   // transfer data from temp.txt to data.txt
                   ifstream readTempFile("temp.txt");
                   ofstream updateRecord("data.txt", ios::app);
-                  //ofstream updateRecord("data.txt");
                   while(getline(readTempFile, recordData))
                   {
                    if(rowIndex == 0)
                    {
-                    //cout << recordData << endl;
                     ofstream updateAllRecord("data.txt");
                     updateAllRecord << recordData << "\n";
                     updateAllRecord.close();
@@ -405,7 +372,6 @@ class StudentData {
                    else
                    {
                     updateRecord << recordData << "\n";
-                    //cout << recordData << endl;
                    }
                    
                    rowIndex++;
@@ -413,7 +379,7 @@ class StudentData {
                   readTempFile.close();
                   updateRecord.close();
                   
-                  // delete temp.txt file
+                  // delete temporary files
                   remove("temp.txt");
                   remove("bmi.txt");
              }
@@ -422,47 +388,34 @@ class StudentData {
              {
                   numberOfLines = 0;
                   ifstream record("data.txt");
-                  //ofstream updateRecord("data.txt");
                   ofstream tempFile("temp.txt", ios::app);
                   ifstream openDeletedNumber("deleted.txt");
                   int deletedNum;
-                  while(openDeletedNumber >> deletedNum)
-                  {
-                   //cout << deletedNum << endl;
-                  }
+                  while(openDeletedNumber >> deletedNum){}
                   deletedNum = deletedNum + 1;
-                  //cout << deletedNum;
                   ofstream deletedNumber("deleted.txt");
                   deletedNumber << deletedNum;
                   openDeletedNumber.close();
                   deletedNumber.close();
-                  // reset file
-                  //ofstream recordHeader("data.txt");
-                  //recordHeader << "";
-                  //recordHeader.close();
                   while(getline(record, recordData))
                   {
                    if(numberOfLines != updateIndexes[0])
                    {
                     tempFile << recordData << "\n";
-                    //cout << recordData << "\n";
                    }
                    numberOfLines++;
                   }
                   record.close();
-                  //updateRecord.close();
                   tempFile.close();
                   
                   int rowIndex = 0;
                   // transfer data from temp.txt to data.txt
                   ifstream readTempFile("temp.txt");
                   ofstream updateRecord("data.txt", ios::app);
-                  //ofstream updateRecord("data.txt");
                   while(getline(readTempFile, recordData))
                   {
                    if(rowIndex == 0)
                    {
-                    //cout << recordData << endl;
                     ofstream updateAllRecord("data.txt");
                     updateAllRecord << recordData << "\n";
                     updateAllRecord.close();
@@ -470,9 +423,7 @@ class StudentData {
                    else
                    {
                     updateRecord << recordData << "\n";
-                    //cout << recordData << endl;
                    }
-                   
                    rowIndex++;
                   }
                   readTempFile.close();
@@ -498,28 +449,17 @@ int main()
      cout << "(1) View Records\n";
      cout << "(2) Create New Record\n";
      cout << "(3) Exit\n";
-     //cout << student.viewRecordOptionsResponse;
      cout << "\nEnter your response here: ";
-     
      cin >> response;
      
-     // create file header
-     //ofstream file("data.txt");
-     //file << "ID\tStudent Name(Last Name, First Name, Middle Name)\t\tAge\tWeight\tHeight\tBMI\tInterpretation\n";
-     //file.close();
      if(response == 1)
      {
-     
-      // display records
-      // retrieve data from text file
-      
       while(student.viewRecordOptionsResponse != '3')
       {
        system("cls");
        student.checkRecordIfEmpty();
        student.getRecord();
        student.viewRecordOptions();
-       //cout << student.viewRecordOptionsResponse << endl;
        if(student.viewRecordOptionsResponse != '3')
        {
         student.searchRecord();
@@ -533,7 +473,6 @@ int main()
          student.deleteRecord();
         }
        }
-       //student.viewRecordOptionsResponse = ' ';
       }
       student.viewRecordOptionsResponse = ' ';
      }
